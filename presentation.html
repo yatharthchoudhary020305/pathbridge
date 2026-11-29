@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pune Hacks Presentation — PathBridge (agent.y)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .slide { display: none; }
+    .slide.active { display: flex; }
+    @media print {
+      body { background: white; }
+      .slide-controls { display: none !important; }
+      .slide { display: flex !important; page-break-after: always; height: 100vh; }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 min-h-screen flex flex-col justify-between p-4 sm:p-8">
+
+  <!-- TOP BAR (HACKATHON BRANDING) -->
+  <header class="max-w-5xl w-full mx-auto flex items-center justify-between text-white pb-4 border-b border-slate-800">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm">PB</div>
+      <div>
+        <span class="font-extrabold text-sm tracking-tight">Pune Hacks by Nerds Room</span>
+        <span class="text-xs text-slate-400 block">PW Institute of Innovation</span>
+      </div>
+    </div>
+    <div class="text-right text-xs">
+      <span class="font-mono text-blue-400 font-bold">Team: agent.y</span>
+      <span class="text-slate-400 block">Solo: Yatharth Choudhary</span>
+    </div>
+  </header>
+
+  <!-- SLIDES WRAPPER -->
+  <main class="max-w-5xl w-full mx-auto my-6 flex-1 flex items-center justify-center">
+    
+    <!-- SLIDE 1: TITLE SLIDE -->
+    <div class="slide active w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+          Pune Hacks by Nerds Room • PW Institute of Innovation
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 1 / 9</span>
+      </div>
+
+      <div class="my-auto py-6">
+        <h1 class="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight leading-none mb-4">
+          PathBridge
+        </h1>
+        <p class="text-xl sm:text-2xl font-bold text-blue-700 mb-2">
+          Opportunity Access for Every Student
+        </p>
+        <p class="text-sm text-slate-500 max-w-xl leading-relaxed">
+          Democratizing scholarships, fellowships, and internships for Tier-2/3 and rural learners across Bharat with plain-language eligibility & AI pre-audits.
+        </p>
+      </div>
+
+      <div class="pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs font-semibold">
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Team Name</span>
+          <span class="text-slate-900 text-sm font-bold font-mono">agent.y</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase tracking-wider">Solo Participant</span>
+          <span class="text-slate-900 text-sm font-bold">Yatharth Choudhary</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[10px] uppercase tracking-wider">GitHub Project</span>
+          <span class="text-blue-700 font-mono text-xs">github.com/yatharthchoudhary020305/pathbridge</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: PROBLEM STATEMENT -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-rose-600 bg-rose-50 px-3 py-1 rounded-full border border-rose-200">
+          Problem Statement
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 2 / 9</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-5">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            What problem are we solving?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Over <strong>250 Million students</strong> in smaller towns and low-income backgrounds miss life-changing scholarships, internships, and skill programs. Information is fragmented across 50+ websites, application processes are intimidating, and bureaucratic eligibility guidelines are confusing.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <span class="font-extrabold text-slate-900 block text-sm mb-1">🚨 64% Rejection Rate on Minor Flaws</span>
+            <p class="text-slate-500 leading-relaxed">Applications are routinely rejected due to expired income certificates (>12 months), minor name spelling mismatches, or unseeded bank accounts.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <span class="font-extrabold text-slate-900 block text-sm mb-1">💸 ₹10,000+ Crore Unutilized Aid</span>
+            <p class="text-slate-500 leading-relaxed">Government central schemes and corporate CSR funds lapse every year simply because the most deserving students never discover or complete their forms.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-xs text-slate-500">
+        <strong>Why it matters:</strong> Education is the only ladder out of poverty; a missed ₹50k scholarship often means dropping out.
+      </div>
+    </div>
+
+    <!-- SLIDE 3: YOUR SOLUTION -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          Your Solution
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 3 / 9</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            PathBridge — Active Opportunity Co-Pilot
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Instead of building just another static listing directory, we built an <strong>intelligent end-to-end access companion</strong> that matches, explains, pre-audits, and auto-fills applications for underserved students.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="text-lg mb-1">🎯</div>
+            <strong class="text-slate-900 block font-bold mb-1">1. Smart Match Engine</strong>
+            <p class="text-slate-500">Evaluates income, domicile, education level & affirmative category to calculate a personalized Match Score.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="text-lg mb-1">🗣️</div>
+            <strong class="text-slate-900 block font-bold mb-1">2. "Aam Bhasha" Explainer</strong>
+            <p class="text-slate-500">Converts 15-page bureaucratic PDFs into plain colloquial Hindi/English with critical rejection warnings.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm">
+            <div class="text-lg mb-1">🛡️</div>
+            <strong class="text-slate-900 block font-bold mb-1">3. Zero-Rejection Shield</strong>
+            <p class="text-slate-500">Pre-audits documents before final submission to catch expired certificates and authority seal errors.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-xs text-slate-500">
+        <strong>Mission:</strong> Turning confused, intimidated applicants into confident scholarship recipients.
+      </div>
+    </div>
+
+    <!-- SLIDE 4: KEY FEATURES -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+          Key Features
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 4 / 9</span>
+      </div>
+
+      <div class="my-auto py-3 space-y-3">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          5 Core Innovation Pillars
+        </h2>
+
+        <div class="space-y-2 text-xs">
+          <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 font-bold flex items-center justify-center flex-shrink-0">1</span>
+            <div>
+              <strong class="text-slate-900 font-bold block">Dynamic Eligibility & Grant Matcher:</strong>
+              <span class="text-slate-500">Instant real-time match scoring against real schemes (Reliance Foundation UG ₹2L, AICTE Pragati ₹50k, GSoC, SIH).</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center flex-shrink-0">2</span>
+            <div>
+              <strong class="text-slate-900 font-bold block">AI Document Pre-Audit Engine:</strong>
+              <span class="text-slate-500">Simulates client-side OCR verification checking validity (<1 yr), authority seals (Tehsildar/SDO), and name spelling.</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-purple-100 text-purple-700 font-bold flex items-center justify-center flex-shrink-0">3</span>
+            <div>
+              <strong class="text-slate-900 font-bold block">Vernacular-to-Professional SOP Builder:</strong>
+              <span class="text-slate-500">Allows students to write their struggles in simple Hindi; formats into a polite, convincing, formal scholarship essay.</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 font-bold flex items-center justify-center flex-shrink-0">4</span>
+            <div>
+              <strong class="text-slate-900 font-bold block">WhatsApp Omnichannel Companion:</strong>
+              <span class="text-slate-500">Zero-app lightweight conversational assistant supporting voice notes and vernacular queries.</span>
+            </div>
+          </div>
+
+          <div class="p-3 bg-white border border-slate-200 rounded-xl flex items-start gap-3">
+            <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 font-bold flex items-center justify-center flex-shrink-0">5</span>
+            <div>
+              <strong class="text-slate-900 font-bold block">Reusable Profile Vault & Auto-Fill:</strong>
+              <span class="text-slate-500">Store verified academic and banking data once; 1-click clipboard transfer for government forms.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-200 text-xs text-slate-500">
+        Built specifically for low-bandwidth 2G/3G mobile networks in Bharat.
+      </div>
+    </div>
+
+    <!-- SLIDE 5: DEMO / PRODUCT -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          Demo & User Flow
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 5 / 9</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            How PathBridge Works (End-to-End Flow)
+          </h2>
+          <p class="text-xs text-slate-500">Tested live on local server and ready for Vercel deployment.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-2">1</div>
+            <strong class="block text-slate-900 mb-1">Filter Profile</strong>
+            <p class="text-[11px] text-slate-500">Student chooses education, income (&lt;₹1.5L) & state. Real-time match surfaces ₹6.4L in grants.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-2">2</div>
+            <strong class="block text-slate-900 mb-1">Plain Language</strong>
+            <p class="text-[11px] text-slate-500">Clicks "Plain Rules" to read simple takeaways and the "Kab Reject Hoga?" warning checklist.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-2">3</div>
+            <strong class="block text-slate-900 mb-1">Pre-Audit Docs</strong>
+            <p class="text-[11px] text-slate-500">Uploads income certificate; AI flags expired dates or approves before official submission.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm text-center">
+            <div class="w-8 h-8 mx-auto rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center mb-2">4</div>
+            <strong class="block text-slate-900 mb-1">1-Click Apply</strong>
+            <p class="text-[11px] text-slate-500">Drafts formal SOP, copies verified vault data, and submits directly on official portal.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
+        <span>Live Prototype URL: <strong>http://localhost:3001</strong></span>
+        <span>Repository: <strong>github.com/yatharthchoudhary020305/pathbridge</strong></span>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: BUILD PROCESS -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200">
+          Build Process & Tech Stack
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 6 / 9</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            Architecture & Technologies Used
+          </h2>
+          <p class="text-xs text-slate-500">Engineered for high performance, zero build friction, and instant deployment.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <span class="text-[10px] font-bold uppercase text-blue-700 block mb-1">Frontend Layer</span>
+            <strong class="text-slate-900 block font-bold mb-1">HTML5 + Tailwind CSS + Vanilla JS</strong>
+            <p class="text-slate-500 text-[11px]">Subtle ambient dot-grid background, Plus Jakarta Sans typography, and responsive glassmorphic cards.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <span class="text-[10px] font-bold uppercase text-emerald-700 block mb-1">Intelligence & Speech</span>
+            <strong class="text-slate-900 block font-bold mb-1">Rule Engine + Web Speech API</strong>
+            <p class="text-slate-500 text-[11px]">Bilingual dictionary (EN/HI), voice query synthesis, and automated document validation logic.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <span class="text-[10px] font-bold uppercase text-purple-700 block mb-1">DevOps & Cloud</span>
+            <strong class="text-slate-900 block font-bold mb-1">Vercel Serverless + GitHub CI</strong>
+            <p class="text-slate-500 text-[11px]">Static output optimization with `vercel.json` routing, security headers, and PWA manifest.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-xs text-slate-500">
+        <strong>Workflow:</strong> Ideation → Prototype → UX Polish → Vercel Deployment → Live Testing.
+      </div>
+    </div>
+
+    <!-- SLIDE 7: IMPACT & USE CASE -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+          Impact & Sustainability Model
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 7 / 9</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            Target Users & Real-World Application
+          </h2>
+          <p class="text-xs text-slate-500">Sustainable B2B SaaS model designed to remain 100% free for individual students.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <span class="text-xs font-bold text-blue-700 uppercase block mb-1">Target Beneficiaries</span>
+            <strong class="text-sm font-bold text-slate-900 block mb-2">Who will use PathBridge?</strong>
+            <ul class="space-y-1.5 text-slate-600 text-[11px]">
+              <li>• School & college students in Tier-2/Tier-3 cities and rural India.</li>
+              <li>• First-generation college learners lacking mentorship networks.</li>
+              <li>• Female students seeking STEM & engineering allowances.</li>
+            </ul>
+          </div>
+
+          <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <span class="text-xs font-bold text-emerald-700 uppercase block mb-1">B2B SaaS / Revenue Model</span>
+            <strong class="text-sm font-bold text-slate-900 block mb-2">Institutional Subscriptions</strong>
+            <ul class="space-y-1.5 text-slate-600 text-[11px]">
+              <li>• Rural colleges & government schools pay an annual dashboard fee.</li>
+              <li>• Placement officers track batch eligibility and disbursement status.</li>
+              <li>• Corporate CSR funds sponsor deserving candidates with verified audits.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-xs text-slate-500">
+        <strong>Measurable Metric:</strong> Elevate first-time scholarship approval rate from 36% to over 88%.
+      </div>
+    </div>
+
+    <!-- SLIDE 8: FUTURE SCOPE -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+          Future Scope
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 8 / 9</span>
+      </div>
+
+      <div class="my-auto py-4 space-y-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            What Can Be Improved & Next Steps
+          </h2>
+          <p class="text-xs text-slate-500">Scaling PathBridge from a hackathon prototype to a national platform.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <div class="text-xl mb-1">🔗</div>
+            <strong class="font-bold text-slate-900 block mb-1">DigiLocker Direct API</strong>
+            <p class="text-slate-500 text-[11px]">Direct integration with DigiLocker and National Scholarship Portal for zero-upload, verified 1-click credential sync.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <div class="text-xl mb-1">🗣️</div>
+            <strong class="font-bold text-slate-900 block mb-1">Regional Voice AI</strong>
+            <p class="text-slate-500 text-[11px]">Integration with Indian Speech models (Bhashini) to support 12+ dialects including Bhojpuri, Marathi, and Tamil.</p>
+          </div>
+          <div class="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+            <div class="text-xl mb-1">👥</div>
+            <strong class="font-bold text-slate-900 block mb-1">Mentor Office Hours</strong>
+            <p class="text-slate-500 text-[11px]">Peer-review network connecting rural applicants with college alumni and scholarship winners for 1-on-1 interview prep.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-xs text-slate-500">
+        <strong>Vision:</strong> Making sure no deserving student leaves education because of financial confusion.
+      </div>
+    </div>
+
+    <!-- SLIDE 9: THANK YOU -->
+    <div class="slide w-full bg-[#f8fafc] rounded-3xl p-8 sm:p-14 shadow-2xl border border-slate-200/90 flex-col justify-between min-h-[500px]">
+      <div class="flex justify-between items-start">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+          Pune Hacks by Nerds Room
+        </span>
+        <span class="text-xs font-mono text-slate-400 font-bold">Slide 9 / 9</span>
+      </div>
+
+      <div class="my-auto py-8 text-center max-w-lg mx-auto">
+        <h2 class="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight mb-3">
+          Thank You!
+        </h2>
+        <p class="text-sm font-semibold text-blue-700 mb-6">
+          Opportunity Access for Every Student across Bharat
+        </p>
+
+        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm text-xs space-y-2 text-left">
+          <div class="flex justify-between">
+            <span class="text-slate-500 font-medium">Team Name:</span>
+            <strong class="font-mono text-slate-900 font-bold">agent.y (Solo)</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500 font-medium">Presenter:</span>
+            <strong class="text-slate-900 font-bold">Yatharth Choudhary</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500 font-medium">GitHub Repository:</span>
+            <a href="https://github.com/yatharthchoudhary020305/pathbridge" target="_blank" class="text-blue-700 font-mono font-bold hover:underline">github.com/yatharthchoudhary020305/pathbridge</a>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500 font-medium">Live Deployment:</span>
+            <span class="text-emerald-700 font-mono font-bold">Vercel & Local Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 text-center text-xs text-slate-500">
+        Ready for Questions & Live Product Demonstration 🚀
+      </div>
+    </div>
+
+  </main>
+
+  <!-- SLIDE NAVIGATION CONTROLS -->
+  <footer class="slide-controls max-w-5xl w-full mx-auto flex items-center justify-between text-white pt-2">
+    <button onclick="prevSlide()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold transition flex items-center gap-1">
+      ← Previous Slide
+    </button>
+    <div class="flex items-center gap-1.5" id="slideDots">
+      <!-- Dots -->
+    </div>
+    <button onclick="nextSlide()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-sm">
+      Next Slide →
+    </button>
+  </footer>
+
+  <script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    function initDots() {
+      const dotsContainer = document.getElementById('slideDots');
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('button');
+        dot.className = `w-2.5 h-2.5 rounded-full transition-all ${i === 0 ? 'bg-blue-500 w-6' : 'bg-slate-700'}`;
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function showSlide(index) {
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === index);
+      });
+      const dots = document.querySelectorAll('#slideDots button');
+      dots.forEach((d, idx) => {
+        d.className = `h-2.5 rounded-full transition-all ${idx === index ? 'bg-blue-500 w-6' : 'bg-slate-700 w-2.5'}`;
+      });
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) showSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) showSlide(currentSlide - 1);
+    }
+
+    function goToSlide(index) {
+      showSlide(index);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    initDots();
+  </script>
+</body>
+</html>
