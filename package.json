@@ -1,0 +1,24 @@
+{
+  "name": "pathbridge",
+  "version": "1.0.0",
+  "description": "PathBridge — Opportunity Access for Every Student across Bharat",
+  "homepage": "https://pathbridge.vercel.app",
+  "scripts": {
+    "start": "npx serve -l 3000 .",
+    "dev": "python3 -m http.server 3001",
+    "build": "echo 'Vercel static build completed successfully'"
+  },
+  "keywords": [
+    "hackathon",
+    "scholarships",
+    "internships",
+    "opportunity-discovery",
+    "education",
+    "inclusion",
+    "bharat",
+    "vercel",
+    "edtech"
+  ],
+  "author": "PathBridge Team",
+  "license": "MIT"
+}

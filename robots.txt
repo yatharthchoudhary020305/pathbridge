@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pathbridge.vercel.app/sitemap.xml

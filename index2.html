@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathBridge — Opportunity Access for Every Student</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+
+    /* Navbar */
+    nav {
+      background: #0f172a;
+      color: white;
+      padding: 14px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; color: #38bdf8; }
+    .logo span { color: white; font-weight: 400; font-size: 0.9rem; margin-left: 6px; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .nav-btn:hover, .nav-btn.active { background: #1e293b; color: #38bdf8; border-color: #38bdf8; }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2rem; max-width: 720px; margin: 0 auto 10px; line-height: 1.25; }
+    .hero p { color: #cbd5e1; max-width: 620px; margin: 0 auto 20px; font-size: 1rem; }
+    .hero-badges { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; font-size: 0.82rem; }
+    .hero-badges span { background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 20px; }
+
+    /* Container & Pages */
+    .container { max-width: 1000px; margin: 28px auto; padding: 0 18px; }
+    .tab-page { display: none; }
+    .tab-page.active-page { display: block; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .stat-box { background: white; padding: 18px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .stat-box small { color: #64748b; font-weight: 600; display: block; margin-bottom: 4px; }
+    .stat-box strong { font-size: 1.6rem; color: #2563eb; }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: white;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    input, select {
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      flex: 1;
+      min-width: 180px;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: #dbeafe; color: #1e40af; margin-right: 6px; }
+    .tag.ioi { background: #fef3c7; color: #b45309; }
+    .tag.eligible { background: #dcfce7; color: #15803d; }
+    .deadline { background: #fee2e2; color: #b91c1c; font-size: 0.8rem; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+    .plain-box { background: #f8fafc; border-left: 4px solid #2563eb; padding: 12px 16px; border-radius: 8px; margin: 12px 0; font-size: 0.92rem; }
+    
+    .docs-list { margin: 12px 0 16px; font-size: 0.88rem; color: #334155; }
+    .docs-list label { display: block; margin-bottom: 5px; cursor: pointer; }
+
+    .btn {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn.saved { background: #10b981; }
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+
+    /* Profile Form */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; color: #334155; }
+
+    footer { text-align: center; padding: 30px 16px; color: #64748b; font-size: 0.85rem; border-top: 1px solid #e2e8f0; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav>
+    <div class="logo">PathBridge <span>by Team Innovators</span></div>
+    <div class="nav-links">
+      <button type="button" class="nav-btn active" onclick="openTab('discover', this)">1. Discover & IOI</button>
+      <button type="button" class="nav-btn" onclick="openTab('profile', this)">2. Student Profile</button>
+      <button type="button" class="nav-btn" onclick="openTab('mentors', this)">3. Mentor Office Hours</button>
+      <button type="button" class="nav-btn" onclick="openTab('impact', this)">4. Our Impact</button>
+    </div>
+  </nav>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <h1>Bridging the Opportunity Gap for Every Student</h1>
+    <p>Discover verified scholarships, PW IOI & Olympiad fellowships, internships, and alumni mentors—explained in plain language with zero confusion.</p>
+    <div class="hero-badges">
+      <span>✓ Verified Opportunities Only</span>
+      <span>✓ Plain-Language Eligibility</span>
+      <span>✓ Reusable Document Profile</span>
+      <span>✓ Low-Bandwidth Friendly</span>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <div class="container">
+
+    <!-- TAB 1: DISCOVER OPPORTUNITIES -->
+    <div id="discover" class="tab-page active-page">
+      <div class="stats-grid">
+        <div class="stat-box">
+          <small>Verified Opportunities</small>
+          <strong id="countTotal">5</strong>
+        </div>
+        <div class="stat-box">
+          <small>Saved in My Tracker</small>
+          <strong id="countSaved" style="color:#10b981;">0</strong>
+        </div>
+        <div class="stat-box">
+          <small>Mentor Reviews Booked</small>
+          <strong id="countMentors" style="color:#f59e0b;">0</strong>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="text" id="searchBox" onkeyup="renderCards()" placeholder="Search IOI, Scholarship, Internship, Coding..." />
+        <select id="catFilter" onchange="renderCards()">
+          <option value="All">All Categories</option>
+          <option value="IOI & Fellowship">IOI & Tech Fellowships</option>
+          <option value="Scholarship">Scholarships</option>
+          <option value="Internship">Internships</option>
+          <option value="Competition">Competitions</option>
+        </select>
+        <select id="lvlFilter" onchange="renderCards()">
+          <option value="All">All Levels</option>
+          <option value="School">School (Class 9–12)</option>
+          <option value="College">College / IOI / UG</option>
+        </select>
+      </div>
+
+      <div id="cardsContainer"></div>
+    </div>
+
+    <!-- TAB 2: REUSABLE STUDENT PROFILE -->
+    <div id="profile" class="tab-page">
+      <div class="card">
+        <h2 style="margin-bottom:6px;">My Reusable Application Profile</h2>
+        <p style="color:#64748b; font-size:0.9rem; margin-bottom:18px;">Fill this once to auto-check eligibility and reuse your details across scholarships and IOI applications.</p>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="pName" placeholder="e.g. Yatharth Choudhary" />
+          </div>
+          <div class="form-group">
+            <label>Home Town / District</label>
+            <input type="text" id="pCity" placeholder="e.g. Pune / Tier-2 City" />
+          </div>
+          <div class="form-group">
+            <label>Current Education Level</label>
+            <select id="pLevel">
+              <option value="College">College / Undergraduate / IOI</option>
+              <option value="School">School (Class 9–12)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Annual Family Income (₹)</label>
+            <select id="pIncome">
+              <option value="low">Below ₹3.5 Lakh / Year</option>
+              <option value="mid">₹3.5 Lakh – ₹8 Lakh / Year</option>
+              <option value="high">Above ₹8 Lakh / Year</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn" onclick="saveProfile()">Save & Check My Eligibility</button>
+        <p id="profileStatus" style="margin-top:12px; font-weight:600; color:#10b981;"></p>
+      </div>
+    </div>
+
+    <!-- TAB 3: MENTOR OFFICE HOURS -->
+    <div id="mentors" class="tab-page">
+      <div class="card">
+        <h2 style="margin-bottom:6px;">Alumni & IOI Senior Office Hours (Free)</h2>
+        <p style="color:#64748b; font-size:0.9rem; margin-bottom:18px;">First-generation students can book 15-minute peer reviews for essays, SOPs, and IOI interview prep.</p>
+
+        <div class="card" style="background:#f8fafc;">
+"use client";
+import React, { useState } from "react";
+import {
+  ShieldCheck,
+  GraduationCap,
+  CheckCircle2,
+  Share2,
+  FileText,
+  Sparkles,
+  Languages,
+  TrendingUp,
+  AlertCircle,
+  ExternalLink,
+  X
+} from "lucide-react";
+
+// Mock Database: Govt Verified & Course-Specific Opportunities
+const OPPORTUNITIES_DB = [
+  {
+    id: 1,
+    title: "PM-YASASVI Central Sector Scholarship",
+    titleHi: "पीएम-यशस्वी केंद्रीय छात्रवृत्ति योजना",
+    provider: "Ministry of Social Justice & Empowerment (.gov.in)",
+    type: "Scholarship",
+    courses: ["12th", "B.Sc", "B.Tech", "B.Com", "BA", "Diploma"],
+    securityScore: 98,
+    benefit: "₹75,000 to ₹1,25,000 / year",
+    benefitHi: "₹75,000 से ₹1,25,000 प्रति वर्ष सीधे बैंक खाते में",
+    deadline: "15 Dec 2026",
+    simpleDesc:
+      "100% Government funded scholarship for students with family income under ₹2.5 Lakh. Covers full tuition fees and hostel expenses.",
+    simpleDescHi:
+      "जिन परिवारों की वार्षिक आय ₹2.5 लाख से कम है, उनके बच्चों की पूरी कॉलेज फीस और हॉस्टल का खर्च भारत सरकार उठाएगी।",
+    parentPitch:
+      "नमस्ते! यह भारत सरकार (Ministry of Social Justice) की 100% सुरक्षित और निःशुल्क योजना है। इसमें आपके बच्चे को पढ़ाई के लिए ₹75,000+ की सरकारी सहायता मिलेगी। कोई आवेदन शुल्क नहीं है।",
+    docs: ["Aadhaar Card", "Income Certificate (< ₹2.5L)", "Previous Marksheet", "Bank Passbook"]
+  },
+  {
+    id: 2,
+    title: "AICTE National Apprenticeship Training (NATS)",
+    titleHi: "AICTE राष्ट्रीय प्रशिक्षुता प्रशिक्षण (गारंटीड स्टाइपेंड)",
+    provider: "Ministry of Education, Govt. of India",
+    type: "Paid Internship + Job Security",
+    courses: ["B.Tech", "Diploma", "B.Sc", "B.Com", "BA"],
+    securityScore: 95,
+    benefit: "₹9,000 - ₹15,000 / month + Govt Certificate",
+    benefitHi: "₹9,000 - ₹15,000 महीना + सरकारी अनुभव प्रमाण पत्र",
+    deadline: "30 Nov 2026",
+    simpleDesc:
+      "1-year paid on-the-job training in top PSUs and government-verified companies. High chance of permanent job placement after completion.",
+    simpleDescHi:
+      "सरकारी और बड़ी कंपनियों में 1 साल की पेड ट्रेनिंग। ट्रेनिंग के दौरान हर महीने सैलरी मिलेगी और पक्की नौकरी मिलने के चांस बहुत बढ़ जाएंगे।",
+    parentPitch:
+      "नमस्ते! यह शिक्षा मंत्रालय की योजना है जिसमें पढ़ाई के तुरंत बाद आपके बच्चे को सरकारी/प्रमाणित कंपनी में ₹9,000+ मासिक स्टाइपेंड के साथ काम सीखने और पक्की नौकरी पाने का मौका मिलेगा।",
+    docs: ["Degree/Diploma Certificate", "Aadhaar Card", "Bank Account", "Resume"]
+  },
+  {
+    id: 3,
+    title: "Skill India Digital - AI & Cloud Career Track",
+    titleHi: "स्किल इंडिया डिजिटल - फ्री जॉब गारंटी कोर्स",
+    provider: "NSDC & Ministry of Skill Development",
+    type: "Skill + Placement",
+    courses: ["12th", "B.Sc", "B.Tech", "Diploma", "BA", "B.Com"],
+    securityScore: 92,
+    benefit: "Free Certification + Direct Placement Drive",
+    benefitHi: "मुफ्त सरकारी सर्टिफिकेट + सीधा प्लेसमेंट इंटरव्यू",
+    deadline: "10 Dec 2026",
+    simpleDesc:
+      "Learn high-demand computer skills for free from government portals with guaranteed interview opportunities in IT companies.",
+    simpleDescHi:
+      "घर बैठे मोबाइल या कंप्यूटर से नई तकनीक सीखें। कोर्स पूरा होने पर भारत सरकार का सर्टिफिकेट और कंपनियों में सीधे इंटरव्यू का मौका मिलेगा।",
+    parentPitch:
+      "नमस्ते! स्किल इंडिया के तहत यह 100% मुफ्त सरकारी कोर्स है। इससे बच्चे को बिना किसी खर्च के कंप्यूटर स्किल्स और प्राइवेट/सरकारी नौकरी के लिए प्रमाण पत्र मिलेगा।",
+    docs: ["Aadhaar Card", "10th/12th Marksheet"]
+  }
+];
+
+export default function PathBridgeApp() {
+  const [selectedCourse, setSelectedCourse] = useState("B.Sc");
+  const [income, setIncome] = useState("Under 2.5 Lakh");
+  const [lang, setLang] = useState("EN"); // EN or HI
+  const [selectedOpp, setSelectedOpp] = useState(null);
+  const [parentModalOpp, setParentModalOpp] = useState(null);
+  const [checkedDocs, setCheckedDocs] = useState({});
+  const [aiSop, setAiSop] = useState("");
+  const [studentGoal, setStudentGoal] = useState("");
+
+  // Filter opportunities based on student's current course
+  const filteredOpportunities = OPPORTUNITIES_DB.filter((opp) =>
+    opp.courses.includes(selectedCourse)
+  );
+
+  // Toggle document checklist
+  const toggleDoc = (docName) => {
+    setCheckedDocs((prev) => ({ ...prev, [docName]: !prev[docName] }));
+  };
+
+  // Simulated AI SOP / Application Generator
+  const generateSimpleSOP = () => {
+    if (!studentGoal.trim()) {
+      setAiSop("Please write 1 line about your goal first!");
+      return;
+    }
+    setAiSop(
+      `Respected Selection Committee,\n\nI am currently pursuing ${selectedCourse} and come from a dedicated family background (${income}). My goal is: "${studentGoal}". This government-verified opportunity will remove my financial barriers and help me build a secure, self-reliant career. I have attached all verified documents for your kind consideration.\n\nSincerely,\nStudent Applicant`
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans">
+      {/* Top Navbar */}
+      <header className="bg-indigo-900 text-white px-6 py-4 shadow-md sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-8 h-8 text-emerald-400" />
+            <div>
+              <h1 className="text-xl font-bold tracking-tight">PathBridge</h1>
+              <p className="text-xs text-indigo-200">
+                Govt-Verified Opportunities & Career Security
+              </p>
+            </div>
+          </div>
+
+          {/* Language Toggle for Regional Accessibility */}
+          <button
+            onClick={() => setLang(lang === "EN" ? "HI" : "EN")}
+            className="flex items-center gap-2 bg-indigo-800 hover:bg-indigo-700 px-4 py-2 rounded-full text-sm font-medium border border-indigo-600 transition"
+          >
+            <Languages className="w-4 h-4 text-emerald-300" />
+            {lang === "EN" ? "हिंदी में देखें (Hindi)" : "Switch to English"}
+          </button>
+        </div>
+      </header>
+
+      {/* Student Profile & Current Course Selector Bar */}
+      <section className="bg-white border-b border-slate-200 px-6 py-6 shadow-sm">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-indigo-700 mb-3 flex items-center gap-2">
+            <GraduationCap className="w-5 h-5" />
+            {lang === "EN"
+              ? "Step 1: Select Your Current Course & Background (Instant Match)"
+              : "चरण 1: अपना वर्तमान कोर्स चुनें (तुरंत सरकारी योजनाएं देखें)"}
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                Current Course / Class
+              </label>
+              <select
+                value={selectedCourse}
+                onChange={(e) => setSelectedCourse(e.target.value)}
+                className="w-full p-2.5 border border-slate-300 rounded-lg bg-slate-50 font-medium focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="12th">Class 12th (Arts / Science / Commerce)</option>
+                <option value="B.Sc">B.Sc (Bachelor of Science)</option>
+                <option value="B.Tech">B.Tech / B.E. Engineering</option>
+                <option value="Diploma">Polytechnic / ITI Diploma</option>
+                <option value="B.Com">B.Com / BBA</option>
+                <option value="BA">B.A. (Arts & Humanities)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-600 mb-1">
+                Annual Family Income
+              </label>
+              <select
+                value={income}
+                onChange={(e) => setIncome(e.target.value)}
+                className="w-full p-2.5 border border-slate-300 rounded-lg bg-slate-50 font-medium"
+              >
+                <option value="Under 2.5 Lakh">Below ₹2.5 Lakh / Year</option>
+                <option value="2.5 to 5 Lakh">₹2.5 Lakh – ₹5 Lakh / Year</option>
+                <option value="Above 5 Lakh">Above ₹5 Lakh / Year</option>
+              </select>
+            </div>
+
+            <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3 flex items-center gap-3">
+              <CheckCircle2 className="w-8 h-8 text-emerald-600 shrink-0" />
+              <div className="text-xs text-emerald-900">
+                <span className="font-bold block text-sm">
+                  {filteredOpportunities.length} Verified Schemes Found
+                </span>
+                100% Free & High Future Security for <b>{selectedCourse}</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Content Grid */}
+      <main className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Left 2 Columns: Opportunity Cards */}
+        <div className="lg:col-span-2 space-y-5">
+          <div className="flex justify-between items-center">
+            <h3 className="text-lg font-bold text-slate-800">
+              {lang === "EN"
+                ? `Recommended High-Security Programs for ${selectedCourse}`
+                : `${selectedCourse} के लिए सुरक्षित सरकारी योजनाएं और इंटर्नशिप`}
+            </h3>
+          </div>
+
+          {filteredOpportunities.map((opp) => (
+            <div
+              key={opp.id}
+              className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition"
+            >
+              {/* Trust & Security Badges */}
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <span className="inline-flex items-center gap-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+
+                  
