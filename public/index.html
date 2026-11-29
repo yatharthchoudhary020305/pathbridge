@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PathBridge — Opportunity Access for Every Student</title>
+  
+  <!-- SEO & Meta Tags -->
+  <meta name="description" content="PathBridge democratizes access to verified scholarships, internships, fellowships, and skill programs for students across Tier-2/3 and rural Bharat with AI eligibility checks." />
+  <meta name="keywords" content="scholarships, internships, Bharat students, eligibility checker, NSP scholarship, Reliance Foundation, AICTE Pragati, education equity" />
+  <meta name="author" content="PathBridge Team" />
+  <meta name="theme-color" content="#1d4ed8" />
+
+  <!-- Open Graph / Facebook / LinkedIn / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pathbridge.vercel.app/" />
+  <meta property="og:title" content="PathBridge — Opportunity Access for Every Student" />
+  <meta property="og:description" content="Personalized opportunity discovery with plain-language eligibility, automated document pre-audits, and scam protection." />
+  <meta property="og:site_name" content="PathBridge Bharat" />
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PathBridge — Opportunity Access for Every Student" />
+  <meta name="twitter:description" content="Personalized opportunity discovery with plain-language eligibility, automated document pre-audits, and scam protection." />
+
+  <!-- Favicon & PWA Manifest -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d4ed8'/><text x='50%' y='55%' font-family='sans-serif' font-size='46' font-weight='800' fill='white' dominant-baseline='middle' text-anchor='middle'>PB</text></svg>">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="canonical" href="https://pathbridge.vercel.app/" />
+  
+  <!-- Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.4s ease-out forwards',
+            'float-slow': 'floatSlow 7s ease-in-out infinite',
+            'float-slow-reverse': 'floatSlowReverse 8s ease-in-out infinite',
+            'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
+            'scan-line': 'scanLine 1.8s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(20px, -20px) scale(1.05)' },
+            },
+            floatSlowReverse: {
+              '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(-25px, 20px) scale(0.95)' },
+            },
+            pulseSubtle: {
+              '0%, 100%': { opacity: '1' },
+              '50%': { opacity: '0.6' },
+            },
+            scanLine: {
+              '0%': { top: '5%', opacity: '0.4' },
+              '50%': { opacity: '1' },
+              '100%': { top: '92%', opacity: '0.4' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: '"Plus Jakarta Sans"', '"Noto Sans Devanagari"', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Decent Dot Grid Background Texture */
+    .bg-dot-grid {
+      background-color: #f8fafc;
+      background-image: radial-gradient(rgba(100, 116, 139, 0.16) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+
+    /* Frosted Glass Card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    /* Card Hover Lift & Glow */
+    .card-lift {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-lift:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.08), 0 4px 8px -2px rgba(15, 23, 42, 0.04);
+      border-color: #93c5fd;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-dot-grid text-slate-800 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white relative overflow-x-hidden">
+
+  <!-- ======================================================== -->
+  <!-- AMBIENT BACKGROUND GRADIENT GLOWS (Decent & Subtle)     -->
+  <!-- ======================================================== -->
+  <div class="fixed top-0 left-1/4 w-96 h-96 bg-blue-300/25 rounded-full blur-3xl pointer-events-none animate-float-slow -z-10"></div>
+  <div class="fixed top-1/3 right-10 w-80 h-80 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none animate-float-slow-reverse -z-10"></div>
+  <div class="fixed bottom-10 left-10 w-96 h-96 bg-emerald-200/20 rounded-full blur-3xl pointer-events-none animate-float-slow -z-10"></div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ======================================================== -->
+  <!-- NAVIGATION BAR (Clean & Glassmorphic)                    -->
+  <!-- ======================================================== -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer group" onclick="switchTab('discover')">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-700 via-blue-600 to-indigo-500 flex items-center justify-center font-bold text-white text-base shadow-sm group-hover:scale-105 transition-transform">
+            PB
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg text-slate-900 tracking-tight">PathBridge</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse"></span> Bharat
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center Tabs (Pill Segmented Control) -->
+        <nav class="hidden md:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/80 text-xs font-semibold text-slate-600">
+          <button onclick="switchTab('discover')" id="nav-discover" class="nav-tab px-3.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition-all duration-200">
+            🎯 Opportunities
+          </button>
+          <button onclick="switchTab('whatsapp')" id="nav-whatsapp" class="nav-tab px-3.5 py-1.5 rounded-lg hover:text-slate-900 transition-all duration-200">
+            💬 AI Assistant
+          </button>
+          <button onclick="switchTab('audit')" id="nav-audit" class="nav-tab px-3.5 py-1.5 rounded-lg hover:text-slate-900 transition-all duration-200">
+            🛡️ Doc Pre-Check
+          </button>
+          <button onclick="switchTab('sop')" id="nav-sop" class="nav-tab px-3.5 py-1.5 rounded-lg hover:text-slate-900 transition-all duration-200">
+            ✍️ SOP Drafter
+          </button>
+          <button onclick="switchTab('vault')" id="nav-vault" class="nav-tab px-3.5 py-1.5 rounded-lg hover:text-slate-900 transition-all duration-200">
+            🗂️ Profile Vault
+          </button>
+          <button onclick="switchTab('ngo')" id="nav-ngo" class="nav-tab px-3.5 py-1.5 rounded-lg hover:text-slate-900 transition-all duration-200 text-blue-700">
+            🏫 Institutional Hub
+          </button>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2.5">
+          <!-- Language Selector -->
+          <div class="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200 text-xs font-semibold">
+            <button onclick="setLanguage('en')" id="langEnBtn" class="px-2.5 py-1 rounded-md bg-white text-slate-900 shadow-sm transition">EN</button>
+            <button onclick="setLanguage('hi')" id="langHiBtn" class="px-2.5 py-1 rounded-md text-slate-500 hover:text-slate-900 transition">हिंदी</button>
+          </div>
+
+          <!-- Saved Drawer -->
+          <button onclick="openSavedDrawer()" class="relative p-2 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-600 transition shadow-sm" title="Saved Applications">
+            <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"></path></svg>
+            <span id="savedCountBadge" class="absolute -top-1 -right-1 bg-blue-700 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Scrollable Tabs -->
+      <div class="flex md:hidden overflow-x-auto py-2 gap-1.5 text-xs border-t border-slate-100">
+        <button onclick="switchTab('discover')" class="mobile-nav-btn px-3 py-1 font-semibold rounded-lg bg-blue-700 text-white whitespace-nowrap" id="mob-discover">🎯 Opportunities</button>
+        <button onclick="switchTab('whatsapp')" class="mobile-nav-btn px-3 py-1 font-medium rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap" id="mob-whatsapp">💬 Assistant</button>
+        <button onclick="switchTab('audit')" class="mobile-nav-btn px-3 py-1 font-medium rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap" id="mob-audit">🛡️ Doc Check</button>
+        <button onclick="switchTab('sop')" class="mobile-nav-btn px-3 py-1 font-medium rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap" id="mob-sop">✍️ SOP Drafter</button>
+        <button onclick="switchTab('vault')" class="mobile-nav-btn px-3 py-1 font-medium rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap" id="mob-vault">🗂️ Vault</button>
+        <button onclick="switchTab('ngo')" class="mobile-nav-btn px-3 py-1 font-medium rounded-lg bg-slate-100 text-slate-700 whitespace-nowrap" id="mob-ngo">🏫 Institutions</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================== -->
+  <!-- MAIN WORKSPACE                                           -->
+  <!-- ======================================================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7">
+
+    <!-- ======================================================== -->
+    <!-- TAB 1: OPPORTUNITIES                                    -->
+    <!-- ======================================================== -->
+    <div id="tab-discover" class="tab-content space-y-6 animate-fade-in">
+
+      <!-- Hero Banner (Subtle Gradient & Glass) -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/90 relative overflow-hidden">
+        
+        <div class="max-w-2xl mb-6 relative z-10">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50/90 px-3 py-1 rounded-full mb-3 border border-blue-200/70 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping"></span>
+            <span>Verified Opportunity Engine Active</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug mb-2" data-i18n="heroTitle">
+            Find scholarships and opportunities you are eligible for
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 leading-relaxed" data-i18n="heroDesc">
+            Personalized discovery for Tier-2/3, rural, and first-generation learners. Plain-language eligibility, automated document pre-audits, and scam protection.
+          </p>
+        </div>
+
+        <!-- Clean Interactive Profile Matcher -->
+        <div class="bg-white/80 backdrop-blur-md rounded-xl p-4 border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs shadow-sm">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1" data-i18n="profEducation">Current Education</label>
+            <select id="userEdu" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-slate-800 font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+              <option value="all">All Levels</option>
+              <option value="school" selected>Class 10th - 12th</option>
+              <option value="ug">Undergraduate (B.Tech / B.Sc / BA)</option>
+              <option value="pg">Postgraduate (M.Tech / M.Sc / MBA)</option>
+              <option value="diploma">Polytechnic / Diploma / ITI</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1" data-i18n="profIncome">Family Income (Annual)</label>
+            <select id="userIncome" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-slate-800 font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+              <option value="all">Any Income</option>
+              <option value="1.5" selected>Under ₹1.5 Lakhs (Priority)</option>
+              <option value="2.5">Under ₹2.5 Lakhs (EWS Ceiling)</option>
+              <option value="6.0">Under ₹6.0 Lakhs</option>
+              <option value="8.0">Under ₹8.0 Lakhs</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1" data-i18n="profState">Home State (Domicile)</label>
+            <select id="userState" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-slate-800 font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+              <option value="all">All India (Central & CSR)</option>
+              <option value="UP">Uttar Pradesh</option>
+              <option value="Bihar" selected>Bihar</option>
+              <option value="MP">Madhya Pradesh</option>
+              <option value="Rajasthan">Rajasthan</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Other">Other States</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1" data-i18n="profCategory">Affirmative Category</label>
+            <select id="userCategory" onchange="applyFilters()" class="w-full bg-slate-50 border border-slate-300 rounded-lg p-2 text-slate-800 font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+              <option value="all">All Categories</option>
+              <option value="female" selected>Girl / Female Student</option>
+              <option value="sc_st">SC / ST</option>
+              <option value="obc">OBC (Non-Creamy Layer)</option>
+              <option value="first_gen">First-Gen College Learner</option>
+              <option value="pwd">PwD / Divyang</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Matched stats indicator -->
+        <div class="mt-4 flex flex-wrap items-center justify-between text-xs text-slate-500 pt-1 gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Matched for your profile: <strong id="matchedCount" class="text-slate-900 font-bold">6</strong> opportunities</span>
+            <span class="text-slate-300">•</span>
+            <span>Estimated Grant Value: <strong id="matchedValue" class="text-blue-700 font-extrabold">₹6.4 Lakhs</strong></span>
+          </div>
+          <button onclick="resetProfileFilters()" class="text-blue-700 hover:text-blue-800 hover:underline font-semibold transition">Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Search & Category Filters -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <!-- Category Segmented Buttons -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button onclick="setCategoryFilter('all')" id="cat-all" class="cat-pill px-3.5 py-1.5 text-xs font-bold rounded-lg bg-slate-900 text-white transition shadow-sm">All</button>
+          <button onclick="setCategoryFilter('scholarship')" id="cat-scholarship" class="cat-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Scholarships</button>
+          <button onclick="setCategoryFilter('internship')" id="cat-internship" class="cat-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Internships</button>
+          <button onclick="setCategoryFilter('competition')" id="cat-competition" class="cat-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Competitions</button>
+          <button onclick="setCategoryFilter('upskill')" id="cat-upskill" class="cat-pill px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">Free Courses</button>
+        </div>
+
+        <!-- Search & Sorting -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 sm:w-56">
+            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Search Reliance, NSP, SIH..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg bg-white text-slate-800 focus:outline-none focus:border-blue-600 shadow-sm transition">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <select id="sortBy" onchange="applyFilters()" class="text-xs font-semibold border border-slate-300 rounded-lg p-1.5 bg-white text-slate-700 outline-none shadow-sm cursor-pointer">
+            <option value="match">Highest Match</option>
+            <option value="deadline">Deadline Soon</option>
+            <option value="amount">Grant Amount</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Opportunities Grid -->
+      <div id="opportunityCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected via JavaScript with card-lift -->
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 2: WHATSAPP / AI ASSISTANT                           -->
+    <!-- ======================================================== -->
+    <div id="tab-whatsapp" class="tab-content hidden space-y-6 animate-fade-in">
+      
+      <div class="glass-card rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="max-w-2xl mb-4">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight" data-i18n="waTitle">WhatsApp AI Opportunity Assistant</h2>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="waDesc">
+            Ask questions in Hindi, English, or Hinglish. Checks your eligibility instantly and returns direct application links.
+          </p>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="max-w-2xl mx-auto rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm">
+          
+          <!-- Chat Header -->
+          <div class="bg-gradient-to-r from-slate-900 to-blue-950 text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-xs text-white shadow">
+                PB
+              </div>
+              <div>
+                <div class="font-bold text-xs flex items-center gap-1.5">
+                  PathBridge Sahayak
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="text-[10px] text-slate-400 font-medium">Online • Vernacular & Voice Enabled</div>
+              </div>
+            </div>
+            <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-white transition">Clear Chat</button>
+          </div>
+
+          <!-- Chat Messages -->
+          <div id="waChatWindow" class="p-4 h-80 overflow-y-auto space-y-3 bg-slate-50/70 text-xs custom-scrollbar">
+            <div class="flex justify-start">
+              <div class="bg-white rounded-xl rounded-tl-none p-3.5 shadow-sm border border-slate-200 max-w-[85%] text-slate-800 space-y-1">
+                <p class="font-bold text-blue-900">Namaste! 🙏 How can I help you today?</p>
+                <p>Aap mujhse scholarships, eligibility ya required documents ke baare me pooch sakte hain.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suggested prompts -->
+          <div class="px-3 py-2 bg-white border-t border-slate-200 flex items-center gap-2 overflow-x-auto text-xs">
+            <span class="text-[11px] font-semibold text-slate-400 whitespace-nowrap">Suggested:</span>
+            <button onclick="sendQuickPrompt('12th pass girl ke liye kaunsi scholarship hai?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition">
+              12th Pass Girl Schemes
+            </button>
+            <button onclick="sendQuickPrompt('Income certificate kitna purana hona chahiye?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition">
+              Income Certificate Rule
+            </button>
+            <button onclick="sendQuickPrompt('Fake scholarships se kaise bachein?')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition">
+              Scam Detection
+            </button>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+            <input type="text" id="waInput" onkeypress="handleWaKey(event)" placeholder="Type your question in Hindi or English..." class="flex-1 text-xs border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-blue-600 text-slate-800 transition">
+            <button onclick="sendWaMessage()" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-xl transition shadow-sm active:scale-95">
+              Send
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: DOCUMENT PRE-AUDIT                                -->
+    <!-- ======================================================== -->
+    <div id="tab-audit" class="tab-content hidden space-y-6 animate-fade-in">
+      
+      <div class="glass-card rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="max-w-2xl mb-6">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight" data-i18n="auditTitle">Document Pre-Check & Validation</h2>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="auditDesc">
+            Checks for certificate expiration, issuing authority stamps, and name spelling before you submit to portals.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Selection & Upload -->
+          <div class="space-y-4 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Target Scheme</label>
+              <select id="auditTarget" class="w-full p-2 border border-slate-300 rounded-xl bg-white text-slate-800">
+                <option value="reliance">Reliance Foundation UG Scholarship</option>
+                <option value="nsp">NSP Central Sector Scheme</option>
+                <option value="aicte">AICTE Pragati for Girls</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Document Type</label>
+              <select id="auditDocType" class="w-full p-2 border border-slate-300 rounded-xl bg-white text-slate-800">
+                <option value="income">Income Certificate (Aay Praman Patra)</option>
+                <option value="marksheet">10th / 12th Board Marksheet</option>
+                <option value="domicile">Domicile Certificate (Niwas)</option>
+              </select>
+            </div>
+
+            <!-- Demo Samples -->
+            <div class="p-3.5 bg-slate-50/80 rounded-xl border border-slate-200">
+              <span class="font-bold text-slate-700 block mb-2">Test with demo sample documents:</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="loadSampleDoc('valid_income')" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-left transition shadow-xs">
+                  ✅ Valid Income (< ₹1.5L)
+                </button>
+                <button onclick="loadSampleDoc('expired_income')" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-left transition shadow-xs">
+                  ❌ Expired Certificate (2023)
+                </button>
+                <button onclick="loadSampleDoc('name_mismatch')" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-left transition shadow-xs">
+                  ⚠️ Name Discrepancy
+                </button>
+                <button onclick="loadSampleDoc('over_income')" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-left transition shadow-xs">
+                  ❌ Exceeds Income Limit
+                </button>
+              </div>
+            </div>
+
+            <button onclick="runAIAudit()" id="runAuditBtn" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-xl transition shadow-sm active:scale-95">
+              Run Document Verification Check
+            </button>
+          </div>
+
+          <!-- Audit Output -->
+          <div class="border border-slate-200 rounded-2xl p-5 bg-white flex flex-col justify-between shadow-xs">
+            <div id="auditEmptyState" class="text-center py-12 text-slate-400">
+              <div class="text-3xl mb-2">📄</div>
+              <div class="text-xs">Select a sample document on the left and click Verify</div>
+            </div>
+
+            <div id="auditResultBox" class="hidden space-y-3">
+              <div id="auditHeaderStatus" class="p-3.5 rounded-xl border text-xs font-semibold flex items-center justify-between">
+                <!-- Status -->
+              </div>
+              <div class="text-xs space-y-1.5">
+                <span class="font-bold text-slate-700 block">Verification Findings:</span>
+                <ul id="auditChecklistList" class="space-y-1 text-slate-600">
+                  <!-- Findings -->
+                </ul>
+              </div>
+              <div id="auditActionAdvice" class="p-3 rounded-xl text-xs font-medium">
+                <!-- Advice -->
+              </div>
+            </div>
+
+            <div class="text-[11px] text-slate-400 pt-3 border-t border-slate-100">
+              🔒 Privacy Guaranteed: Verification runs client-side. No Aadhaar or personal data is uploaded.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 4: VERNACULAR SOP BUILDER                            -->
+    <!-- ======================================================== -->
+    <div id="tab-sop" class="tab-content hidden space-y-6 animate-fade-in">
+      
+      <div class="glass-card rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="max-w-2xl mb-6">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight" data-i18n="sopTitle">Statement of Purpose (SOP) Drafter</h2>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="sopDesc">
+            Write your background and challenges in simple Hindi or broken English. The engine formats it into a polite, structured scholarship essay.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+          
+          <div class="space-y-3">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Your Background & Hometown</label>
+              <input type="text" id="sopBackground" placeholder="e.g. Village in Sitamarhi, father is small farmer, first to attend college" class="w-full p-2.5 border border-slate-300 rounded-xl text-slate-800">
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Challenges faced & Achievements</label>
+              <textarea id="sopChallenges" rows="3" placeholder="e.g. 12th me 91% laaya bina coaching ke. College fee 45,000 afford karna mushkil hai." class="w-full p-2.5 border border-slate-300 rounded-xl text-slate-800"></textarea>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Future Goal</label>
+              <input type="text" id="sopGoals" placeholder="e.g. Software engineer bankar gaon me digital awareness lana" class="w-full p-2.5 border border-slate-300 rounded-xl text-slate-800">
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+              <button onclick="fillSampleStory()" class="text-blue-700 hover:underline font-bold">
+                ⚡ Load Sample Story (Ramesh)
+              </button>
+            </div>
+
+            <button onclick="generateSOP()" class="w-full py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold rounded-xl transition shadow-sm active:scale-95">
+              Generate Formal SOP
+            </button>
+          </div>
+
+          <!-- Output Preview -->
+          <div class="border border-slate-200 rounded-2xl p-4 bg-white flex flex-col justify-between shadow-xs">
+            <div id="sopOutputBox" class="text-xs text-slate-700 leading-relaxed font-serif whitespace-pre-line h-64 overflow-y-auto custom-scrollbar">
+To,
+The Scholarship Selection Committee,
+
+[Click "Generate Formal SOP" on the left to create your letter.]
+            </div>
+            <div class="flex items-center gap-2 pt-3 border-t border-slate-100">
+              <button onclick="copySOP()" class="flex-1 py-2 px-3 bg-slate-50 border border-slate-300 hover:bg-slate-100 rounded-lg text-slate-700 font-semibold transition">
+                Copy Text
+              </button>
+              <button onclick="downloadSOPTxt()" class="flex-1 py-2 px-3 bg-slate-900 hover:bg-black text-white rounded-lg font-semibold transition">
+                Download .txt
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 5: STUDENT VAULT                                     -->
+    <!-- ======================================================== -->
+    <div id="tab-vault" class="tab-content hidden space-y-6 animate-fade-in">
+      
+      <div class="glass-card rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="max-w-2xl mb-6">
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight" data-i18n="vaultTitle">Student Profile Vault</h2>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="vaultDesc">
+            Save your information once on your device. Copy formatted details with one click to fill government and college forms.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-6">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Full Name</label>
+            <input type="text" id="vName" value="Ramesh Kumar Choudhary" class="w-full p-2.5 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Father's Name</label>
+            <input type="text" id="vFather" value="Suresh Choudhary" class="w-full p-2.5 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">12th Marks (%)</label>
+            <input type="text" id="v12th" value="89.6%" class="w-full p-2.5 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Family Income</label>
+            <input type="text" id="vIncome" value="₹1,20,000 / year" class="w-full p-2.5 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Income Cert No.</label>
+            <input type="text" id="vIncomeCert" value="INC/2026/BR/78921" class="w-full p-2.5 border border-slate-300 rounded-xl">
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">Bank IFSC</label>
+            <input type="text" id="vBank" value="SBIN0001234 (Aadhaar Seeded)" class="w-full p-2.5 border border-slate-300 rounded-xl">
+          </div>
+        </div>
+
+        <div class="p-4 bg-blue-50/70 border border-blue-200/80 rounded-xl flex items-center justify-between">
+          <div class="text-xs text-slate-600">
+            <strong class="text-slate-900 block font-bold">Copy details for portal form filling:</strong>
+            Formatted clipboard string ready to paste into external websites.
+          </div>
+          <button onclick="copyAutoFillString()" class="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-xl transition shadow-sm active:scale-95">
+            Copy All Details
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 6: NGO / INSTITUTIONAL HUB                           -->
+    <!-- ======================================================== -->
+    <div id="tab-ngo" class="tab-content hidden space-y-6 animate-fade-in">
+      
+      <div class="glass-card rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <div class="max-w-2xl mb-6">
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md mb-2 border border-blue-100">
+            <span>Institutional Dashboard</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight" data-i18n="ngoTitle">College & NGO Cohort Management</h2>
+          <p class="text-xs text-slate-500 mt-1" data-i18n="ngoDesc">
+            Allows rural colleges and partner NGOs to track student applications, document audits, and deadlines.
+          </p>
+        </div>
+
+        <!-- Metrics -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs mb-6">
+          <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-xs">
+            <span class="text-slate-500 block">Students Tracked</span>
+            <span class="text-xl font-bold text-slate-900 block mt-1">1,420</span>
+            <span class="text-[11px] text-emerald-700">18 Districts</span>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-xs">
+            <span class="text-slate-500 block">Disbursed Aid</span>
+            <span class="text-xl font-bold text-slate-900 block mt-1">₹84.5 Lakhs</span>
+            <span class="text-[11px] text-slate-500">32 Schemes</span>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-xs">
+            <span class="text-slate-500 block">First-Pass Rate</span>
+            <span class="text-xl font-bold text-slate-900 block mt-1">88.4%</span>
+            <span class="text-[11px] text-emerald-700">vs 36% Avg</span>
+          </div>
+          <div class="p-4 rounded-xl border border-slate-200 bg-white shadow-xs">
+            <span class="text-slate-500 block">Action Needed</span>
+            <span class="text-xl font-bold text-amber-600 block mt-1">28</span>
+            <span class="text-[11px] text-amber-700">Pending renewal</span>
+          </div>
+        </div>
+
+        <!-- Cohort Table -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden text-xs bg-white shadow-xs">
+          <div class="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+            <span class="font-bold text-slate-800">Sitamarhi & Muzaffarpur Batch</span>
+            <button onclick="exportCohortCSV()" class="px-2.5 py-1 bg-white border border-slate-200 rounded text-slate-700 hover:bg-slate-50 transition">
+              Export CSV
+            </button>
+          </div>
+          <table class="w-full text-left">
+            <thead class="bg-slate-50/50 text-slate-500 font-semibold border-b border-slate-200">
+              <tr>
+                <th class="p-3">Student</th>
+                <th class="p-3">District</th>
+                <th class="p-3">Scheme</th>
+                <th class="p-3">Status</th>
+                <th class="p-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="cohortTableBody" class="divide-y divide-slate-100">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- ======================================================== -->
+  <!-- MODAL: AAM BHASHA ELIGIBILITY RULES                      -->
+  <!-- ======================================================== -->
+  <div id="oppDetailModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-xl border border-slate-200 text-xs animate-fade-in">
+      
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div>
+          <span id="modalCategoryBadge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-100">Scholarship</span>
+          <h3 id="modalTitle" class="font-bold text-slate-900 text-base mt-1">Opportunity Details</h3>
+        </div>
+        <button onclick="closeOppModal()" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="p-3.5 bg-blue-50/60 border border-blue-100 rounded-xl">
+          <span class="font-bold text-blue-900 block mb-1">Plain Language Explanation ("Aam Bhasha"):</span>
+          <p id="modalPlainSummary" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="p-3.5 bg-rose-50/60 border border-rose-100 rounded-xl">
+          <span class="font-bold text-rose-900 block mb-1">Common Rejection Reasons to Avoid:</span>
+          <p id="modalRejectionWarning" class="text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <span class="font-bold text-slate-800 block mb-2">Required Documents Checklist:</span>
+          <ul id="modalDocChecklist" class="space-y-1.5 text-slate-600"></ul>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+        <button onclick="closeOppModal()" class="px-3 py-1.5 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-100">Close</button>
+        <button onclick="openApplyAssistant()" class="px-3.5 py-1.5 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-medium">Use Auto-Fill →</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SAVED DRAWER -->
+  <div id="savedDrawer" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-sm h-full shadow-2xl p-5 flex flex-col justify-between text-xs">
+      <div>
+        <div class="flex items-center justify-between border-b pb-3 mb-4">
+          <span class="font-bold text-slate-900 text-sm">Saved Opportunities</span>
+          <button onclick="closeSavedDrawer()" class="text-slate-400 hover:text-slate-700 font-bold text-base">✕</button>
+        </div>
+        <div id="savedItemsList" class="space-y-2.5"></div>
+      </div>
+      <div class="pt-3 border-t">
+        <button onclick="closeSavedDrawer()" class="w-full py-2 bg-slate-900 text-white rounded-lg font-medium">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-white/80 border-t border-slate-200 text-slate-500 text-xs py-6 mt-12 backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>
+        <strong class="text-slate-800">PathBridge</strong> — Empowering students across Tier-2, Tier-3 and rural Bharat.
+      </div>
+      <div class="text-[11px] text-slate-400">
+        Verified Directory • Zero Fee Guarantee • Privacy Shield
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                             -->
+  <!-- ======================================================== -->
+  <script>
+    const OPPORTUNITIES = [
+      {
+        id: 'reliance_ug',
+        title: 'Reliance Foundation Undergraduate Scholarship',
+        category: 'scholarship',
+        provider: 'Reliance Foundation CSR',
+        grantValue: '₹2,00,000 grant',
+        rawGrant: 200000,
+        deadline: '2026-12-15',
+        daysLeft: 16,
+        eduLevel: ['school', 'ug'],
+        incomeMax: 2.5,
+        targetState: 'all',
+        categoryTarget: 'all',
+        plainSummary: 'First-year college students ko pure degree ke dauran padhai aur kharche ke liye ₹2 Lakh ka grant milta hai.',
+        rejectionWarning: 'Agar 12th score 60% se kam hai ya family income certificate Tehsildar ke sign ke bina hai toh reject hoga.',
+        docs: [
+          '12th Board Marksheet (minimum 60%)',
+          'Income Certificate (< ₹2.5 LPA issued within 12 months)',
+          'College Bonafide Certificate / Admission Receipt',
+          'Aadhaar-seeded active Bank Account'
+        ],
+        applyUrl: 'https://www.reliancefoundation.org',
+        tags: ['Merit-cum-Means', 'Undergraduate']
+      },
+      {
+        id: 'aicte_pragati',
+        title: 'AICTE Pragati Scholarship for Girl Students',
+        category: 'scholarship',
+        provider: 'Ministry of Education, Govt of India',
+        grantValue: '₹50,000 / year',
+        rawGrant: 50000,
+        deadline: '2026-12-08',
+        daysLeft: 9,
+        eduLevel: ['ug', 'diploma'],
+        incomeMax: 8.0,
+        targetState: 'all',
+        categoryTarget: 'female',
+        plainSummary: 'Engineering ya Polytechnic me padhne wali ladkiyon ko har saal ₹50,000 milte hain books aur tuition ke liye.',
+        rejectionWarning: 'Sirf AICTE-approved college me admission hona zaroori hai. Ek parivar se maximum 2 ladkiyan eligible hain.',
+        docs: [
+          'AICTE Approved College Allotment Letter',
+          'Income Certificate showing under ₹8 LPA',
+          'Tuition Fee receipt',
+          'Aadhaar-seeded DBT Bank Account Passbook'
+        ],
+        applyUrl: 'https://scholarships.gov.in',
+        tags: ['Girls Only', 'Govt Grant']
+      },
+      {
+        id: 'nsp_postmatric',
+        title: 'Central Sector Scheme of Scholarships (NSP)',
+        category: 'scholarship',
+        provider: 'Dept of Higher Education, Govt of India',
+        grantValue: '₹12,000 - ₹20,000 / yr',
+        rawGrant: 20000,
+        deadline: '2026-12-04',
+        daysLeft: 5,
+        eduLevel: ['ug', 'pg'],
+        incomeMax: 4.5,
+        targetState: 'all',
+        categoryTarget: 'all',
+        plainSummary: '12th board me top percentile me aane wale students ko graduate padhai ke liye yearly scholarship milti hai.',
+        rejectionWarning: 'Application deadline ke baad physical college verification stamp nahi lagwaya toh form reject hoga.',
+        docs: [
+          '12th Marksheet indicating top percentile',
+          'Income certificate issued by Revenue Authority',
+          'College Bonafide with official stamp',
+          'Aadhaar Card'
+        ],
+        applyUrl: 'https://scholarships.gov.in',
+        tags: ['Govt Portal', 'Central Scheme']
+      },
+      {
+        id: 'sih_2026',
+        title: 'Smart India Hackathon (SIH) 2026',
+        category: 'competition',
+        provider: 'AICTE & Ministry of Education',
+        grantValue: '₹1,00,000 / team',
+        rawGrant: 100000,
+        deadline: '2026-12-20',
+        daysLeft: 21,
+        eduLevel: ['school', 'ug', 'pg', 'diploma'],
+        incomeMax: 99.0,
+        targetState: 'all',
+        categoryTarget: 'all',
+        plainSummary: 'Desh ke real problem statements par software ya hardware solution bana kar ₹1 Lakh cash prize aur mentorship jeetein.',
+        rejectionWarning: 'Har team me kam se kam 1 female team member hona mandatory rule hai.',
+        docs: [
+          'College / School Recommendation Letter',
+          'Team Profile (6 Members with at least 1 female)',
+          'Idea Proposal writeup'
+        ],
+        applyUrl: 'https://www.sih.gov.in',
+        tags: ['Hackathon', 'Prize Money']
+      },
+      {
+        id: 'google_summer_code',
+        title: 'Google Summer of Code (GSoC)',
+        category: 'internship',
+        provider: 'Google Open Source',
+        grantValue: '$1,500 - $3,000 stipend',
+        rawGrant: 200000,
+        deadline: '2027-01-15',
+        daysLeft: 47,
+        eduLevel: ['ug', 'pg', 'diploma'],
+        incomeMax: 99.0,
+        targetState: 'all',
+        categoryTarget: 'all',
+        plainSummary: 'Ghar baithe open-source software projects me code contribute karne par Google ki taraf se professional stipend milta hai.',
+        rejectionWarning: 'Plagiarized proposal ya blindly copy-paste proposal direct reject hota hai.',
+        docs: [
+          'GitHub Profile link with basic contributions',
+          'Project Proposal',
+          'Student Enrollment Proof'
+        ],
+        applyUrl: 'https://summerofcode.withgoogle.com',
+        tags: ['Remote', 'Coding Stipend']
+      },
+      {
+        id: 'nptel_swayam',
+        title: 'NPTEL-SWAYAM Free Certification & Apprenticeship',
+        category: 'upskill',
+        provider: 'IIT Madras & Ministry of Education',
+        grantValue: 'Free Course + ₹10,000 Stipend',
+        rawGrant: 10000,
+        deadline: '2026-12-18',
+        daysLeft: 19,
+        eduLevel: ['ug', 'pg', 'diploma'],
+        incomeMax: 99.0,
+        targetState: 'all',
+        categoryTarget: 'first_gen',
+        plainSummary: 'IIT Professors se Python ya AI bilkul free me seekhein. Top performers ko direct industry internship milti hai.',
+        rejectionWarning: 'Weekly assignments submit karna mandatory hai.',
+        docs: [
+          'College ID Card',
+          'Email verification',
+          'Fee waiver form for BPL/SC/ST'
+        ],
+        applyUrl: 'https://swayam.gov.in',
+        tags: ['Free Courses', 'IIT Certified']
+      }
+    ];
+
+    const TRANSLATIONS = {
+      en: {
+        heroTitle: 'Find scholarships and opportunities you are eligible for',
+        heroDesc: 'Personalized discovery for Tier-2/3, rural, and first-generation learners. Plain-language eligibility, automated document pre-audits, and scam protection.',
+        profEducation: 'Current Education',
+        profIncome: 'Family Income (Annual)',
+        profState: 'Home State (Domicile)',
+        profCategory: 'Category / Focus',
+        waTitle: 'WhatsApp AI Opportunity Assistant',
+        waDesc: 'Ask questions in Hindi, English, or Hinglish. Checks your eligibility instantly and returns direct application links.',
+        auditTitle: 'Document Pre-Check & Validation',
+        auditDesc: 'Checks for certificate expiration, issuing authority stamps, and name spelling before you submit to portals.',
+        sopTitle: 'Statement of Purpose (SOP) Drafter',
+        sopDesc: 'Write your background and challenges in simple Hindi or broken English. The engine formats it into a polite, structured scholarship essay.',
+        vaultTitle: 'Student Profile Vault',
+        vaultDesc: 'Save your information once on your device. Copy formatted details with one click to fill government and college forms.',
+        ngoTitle: 'College & NGO Cohort Management',
+        ngoDesc: 'Allows rural colleges and partner NGOs to track student applications, document audits, and deadlines.'
+      },
+      hi: {
+        heroTitle: 'वही छात्रवृत्तियां पाएं जिनके लिए आप सचमुच पात्र हैं',
+        heroDesc: 'टियर-2/3, ग्रामीण और पहली पीढ़ी के छात्रों के लिए पारदर्शी खोज। सरल भाषा में नियम, दस्तावेज़ जांच और सुरक्षित लिंक।',
+        profEducation: 'वर्तमान कक्षा/शिक्षा',
+        profIncome: 'वार्षिक पारिवारिक आय',
+        profState: 'गृह राज्य (निवास)',
+        profCategory: 'श्रेणी / वर्ग',
+        waTitle: 'व्हाट्सएप AI अवसर सहायक',
+        waDesc: 'हिंदी या अंग्रेजी में सवाल पूछें। तुरंत अपनी पात्रता जानें और सीधे आवेदन लिंक प्राप्त करें।',
+        auditTitle: 'दस्तावेज़ पूर्व-जांच और सत्यापन',
+        auditDesc: 'फॉर्म रद्द होने से पहले जांचें कि आपका आय प्रमाण पत्र एक्सपायर्ड तो नहीं है।',
+        sopTitle: 'छात्रवृत्ति निबंध (SOP) लेखक',
+        sopDesc: 'अपनी कहानी आसान भाषा में लिखें, सिस्टम उसे औपचारिक अंग्रेजी आवेदन में तैयार कर देगा।',
+        vaultTitle: 'छात्र डेटा वॉल्ट',
+        vaultDesc: 'एक बार विवरण सहेजें और किसी भी पोर्टल पर एक क्लिक में ऑटो-फिल करें।',
+        ngoTitle: 'कॉलेज एवं संस्थागत डैशबोर्ड',
+        ngoDesc: 'ग्रामीण कॉलेज और गैर-सरकारी संस्थान अपने छात्रों के आवेदनों को ट्रैक कर सकते हैं।'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentCategory = 'all';
+    let savedOpportunities = JSON.parse(localStorage.getItem('pb_saved') || '[]');
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderCards();
+      renderCohortTable();
+      updateSavedBadge();
+    });
+
+    // --- TAB SWITCHING ---
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const activeEl = document.getElementById(`tab-${tabId}`);
+      if (activeEl) {
+        activeEl.classList.remove('hidden');
+        activeEl.classList.remove('animate-fade-in');
+        void activeEl.offsetWidth; // trigger reflow
+        activeEl.classList.add('animate-fade-in');
+      }
+
+      // Desktop nav button active state
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-slate-900', 'shadow-sm');
+        btn.classList.add('hover:text-slate-900');
+      });
+      const activeNav = document.getElementById(`nav-${tabId}`);
+      if (activeNav) {
+        activeNav.classList.remove('hover:text-slate-900');
+        activeNav.classList.add('bg-white', 'text-slate-900', 'shadow-sm');
+      }
+
+      // Mobile nav button active state
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        btn.classList.remove('bg-blue-700', 'text-white');
+        btn.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      const activeMob = document.getElementById(`mob-${tabId}`);
+      if (activeMob) {
+        activeMob.classList.remove('bg-slate-100', 'text-slate-700');
+        activeMob.classList.add('bg-blue-700', 'text-white');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- LANGUAGE ---
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('langEnBtn').className = lang === 'en'
+        ? 'px-2.5 py-1 font-semibold rounded bg-white text-slate-900 shadow-sm transition'
+        : 'px-2.5 py-1 font-semibold rounded text-slate-500 hover:text-slate-900 transition';
+      document.getElementById('langHiBtn').className = lang === 'hi'
+        ? 'px-2.5 py-1 font-semibold rounded bg-white text-slate-900 shadow-sm transition'
+        : 'px-2.5 py-1 font-semibold rounded text-slate-500 hover:text-slate-900 transition';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
+          el.innerText = TRANSLATIONS[lang][key];
+        }
+      });
+      renderCards();
+    }
+
+    // --- TOAST NOTIFICATION ---
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = 'bg-slate-900/90 backdrop-blur-sm text-white px-3.5 py-2.5 rounded-xl text-xs font-semibold shadow-lg transition-all duration-300 pointer-events-auto border border-slate-700';
+      toast.innerText = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-1');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // --- FILTERS & CARDS ---
+    function setCategoryFilter(cat) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.classList.remove('bg-slate-900', 'text-white');
+        btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+      });
+      const activeBtn = document.getElementById(`cat-${cat}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+        activeBtn.classList.add('bg-slate-900', 'text-white');
+      }
+      applyFilters();
+    }
+
+    function applyFilters() {
+      renderCards();
+    }
+
+    function resetProfileFilters() {
+      document.getElementById('userEdu').value = 'all';
+      document.getElementById('userIncome').value = 'all';
+      document.getElementById('userState').value = 'all';
+      document.getElementById('userCategory').value = 'all';
+      document.getElementById('searchInput').value = '';
+      currentCategory = 'all';
+      applyFilters();
+      showToast('Filters reset to default');
+    }
+
+    function calculateMatchScore(opp, uEdu, uInc, uState, uCat) {
+      let score = 75;
+      if (uEdu !== 'all' && opp.eduLevel.includes(uEdu)) score += 10;
+      if (uInc !== 'all' && parseFloat(uInc) <= opp.incomeMax) score += 10;
+      if (uState !== 'all' && (opp.targetState === 'all' || opp.targetState === uState)) score += 5;
+      return Math.min(score, 99);
+    }
+
+    function renderCards() {
+      const container = document.getElementById('opportunityCardsGrid');
+      if (!container) return;
+
+      const uEdu = document.getElementById('userEdu')?.value || 'all';
+      const uInc = document.getElementById('userIncome')?.value || 'all';
+      const uState = document.getElementById('userState')?.value || 'all';
+      const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+      const sortBy = document.getElementById('sortBy')?.value || 'match';
+
+      let filtered = OPPORTUNITIES.filter(opp => {
+        if (currentCategory !== 'all' && opp.category !== currentCategory) return false;
+        if (uEdu !== 'all' && !opp.eduLevel.includes(uEdu)) return false;
+        if (uInc !== 'all' && parseFloat(uInc) > opp.incomeMax) return false;
+        if (uState !== 'all' && opp.targetState !== 'all' && opp.targetState !== uState) return false;
+        if (query) {
+          const haystack = (opp.title + ' ' + opp.provider).toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      filtered = filtered.map(opp => ({
+        ...opp,
+        matchScore: calculateMatchScore(opp, uEdu, uInc, uState, '')
+      }));
+
+      if (sortBy === 'deadline') {
+        filtered.sort((a, b) => a.daysLeft - b.daysLeft);
+      } else if (sortBy === 'amount') {
+        filtered.sort((a, b) => b.rawGrant - a.rawGrant);
+      } else {
+        filtered.sort((a, b) => b.matchScore - a.matchScore);
+      }
+
+      document.getElementById('matchedCount').innerText = filtered.length;
+      let totalGrantVal = filtered.reduce((acc, curr) => acc + curr.rawGrant, 0);
+      document.getElementById('matchedValue').innerText = `₹${(totalGrantVal / 100000).toFixed(1)} Lakhs`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full py-14 text-center glass-card rounded-2xl border border-slate-200 p-6">
+            <p class="text-sm font-bold text-slate-800">No matching opportunities found</p>
+            <p class="text-xs text-slate-500 mt-1">Try resetting the filters to explore all schemes.</p>
+            <button onclick="resetProfileFilters()" class="mt-3 px-4 py-1.5 bg-slate-900 text-white rounded-lg text-xs font-semibold hover:bg-slate-800 transition">Reset</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((opp, idx) => {
+        const isSaved = savedOpportunities.includes(opp.id);
+        const deadlineColor = opp.daysLeft <= 7 ? 'text-amber-700 bg-amber-50 border-amber-200/80 font-bold' : 'text-slate-600 bg-slate-100 border-slate-200';
+
+        return `
+          <div class="card-lift glass-card rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col justify-between group">
+            <div>
+              <!-- Header Badges -->
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200/60">
+                  ${opp.category}
+                </span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border ${deadlineColor}">
+                  ⏳ ${opp.daysLeft} days left
+                </span>
+              </div>
+
+              <!-- Title -->
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mb-1 group-hover:text-blue-700 transition">
+                ${opp.title}
+              </h3>
+              <p class="text-xs text-slate-500 mb-3 flex items-center gap-1 font-medium">
+                <span>🏢</span> ${opp.provider}
+              </p>
+
+              <!-- Grant Value Highlight Box -->
+              <div class="bg-gradient-to-r from-blue-50/70 to-indigo-50/70 border border-blue-100/90 rounded-xl p-3 mb-3 flex items-center justify-between text-xs">
+                <div>
+                  <span class="text-[10px] font-bold text-blue-800 uppercase tracking-wide block">Grant Value</span>
+                  <span class="font-extrabold text-blue-900 text-sm">${opp.grantValue}</span>
+                </div>
+                <span class="text-base">💰</span>
+              </div>
+
+              <!-- Plain summary -->
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed mb-4 bg-slate-50/60 p-2.5 rounded-lg border border-slate-100 font-medium">
+                ${opp.plainSummary}
+              </p>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+              <button onclick="openOppModal('${opp.id}')" class="flex-1 py-2 px-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-xl transition flex items-center justify-center gap-1">
+                <span>📖</span> Plain Rules
+              </button>
+              <a href="${opp.applyUrl}" target="_blank" class="py-2 px-3.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-xl transition shadow-xs flex items-center gap-1">
+                Apply ↗
+              </a>
+              <button onclick="toggleSaveOpp('${opp.id}')" class="p-2 border border-slate-200 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-slate-50 transition" title="Bookmark">
+                ${isSaved ? '❤️' : '🤍'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- MODAL ---
+    function openOppModal(oppId) {
+      const opp = OPPORTUNITIES.find(o => o.id === oppId);
+      if (!opp) return;
+      document.getElementById('modalTitle').innerText = opp.title;
+      document.getElementById('modalCategoryBadge').innerText = opp.category.toUpperCase();
+      document.getElementById('modalPlainSummary').innerText = opp.plainSummary;
+      document.getElementById('modalRejectionWarning').innerText = opp.rejectionWarning;
+      document.getElementById('modalDocChecklist').innerHTML = opp.docs.map(d => `
+        <li class="flex items-start gap-1.5">
+          <span class="text-emerald-600 font-bold">✓</span>
+          <span>${d}</span>
+        </li>
+      `).join('');
+      document.getElementById('oppDetailModal').classList.remove('hidden');
+    }
+
+    function closeOppModal() {
+      document.getElementById('oppDetailModal').classList.add('hidden');
+    }
+
+    function openApplyAssistant() {
+      closeOppModal();
+      switchTab('vault');
+    }
+
+    // --- BOOKMARKS ---
+    function toggleSaveOpp(id) {
+      if (savedOpportunities.includes(id)) {
+        savedOpportunities = savedOpportunities.filter(i => i !== id);
+        showToast('Removed from saved');
+      } else {
+        savedOpportunities.push(id);
+        showToast('Saved to bookmarks 🔖');
+      }
+      localStorage.setItem('pb_saved', JSON.stringify(savedOpportunities));
+      updateSavedBadge();
+      renderCards();
+      renderSavedItems();
+    }
+
+    function updateSavedBadge() {
+      const badge = document.getElementById('savedCountBadge');
+      if (badge) badge.innerText = savedOpportunities.length;
+    }
+
+    function openSavedDrawer() {
+      renderSavedItems();
+      document.getElementById('savedDrawer').classList.remove('hidden');
+    }
+
+    function closeSavedDrawer() {
+      document.getElementById('savedDrawer').classList.add('hidden');
+    }
+
+    function renderSavedItems() {
+      const container = document.getElementById('savedItemsList');
+      if (!container) return;
+      if (savedOpportunities.length === 0) {
+        container.innerHTML = '<div class="text-center py-8 text-slate-400">No saved opportunities yet.</div>';
+        return;
+      }
+      const savedObjs = OPPORTUNITIES.filter(o => savedOpportunities.includes(o.id));
+      container.innerHTML = savedObjs.map(o => `
+        <div class="p-3 border border-slate-200 rounded-xl flex items-center justify-between bg-slate-50/70">
+          <div>
+            <div class="font-bold text-slate-800">${o.title}</div>
+            <div class="text-blue-700 font-semibold text-[11px]">${o.grantValue}</div>
+          </div>
+          <button onclick="toggleSaveOpp('${o.id}')" class="text-slate-400 hover:text-rose-600 font-bold p-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // --- CHATBOT ---
+    function sendQuickPrompt(promptText) {
+      document.getElementById('waInput').value = promptText;
+      sendWaMessage();
+    }
+
+    function handleWaKey(e) {
+      if (e.key === 'Enter') sendWaMessage();
+    }
+
+    function sendWaMessage() {
+      const input = document.getElementById('waInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendChatMessage(text, 'user');
+      input.value = '';
+
+      setTimeout(() => {
+        let reply = "Aapki requirement ke mutabiq maine Reliance Foundation aur Central NSP Scholarship match ki hai. Dono me income limit ₹2.5L honi chahiye.";
+        if (text.toLowerCase().includes('girl') || text.toLowerCase().includes('ladki')) {
+          reply = "AICTE Pragati Scholarship for Girls sabse suitable hai (₹50,000/saal). Iske alawa Reliance Scholarship me bhi girls ko preference di jaati hai.";
+        } else if (text.toLowerCase().includes('income')) {
+          reply = "Aapka income certificate 1 saal se zyada purana nahi hona chahiye (after April 2025). Tehsildar ya SDO ka official sign hona zaroori hai.";
+        } else if (text.toLowerCase().includes('scam') || text.toLowerCase().includes('fake')) {
+          reply = "Koi bhi genuine sarkari ya CSR scholarship registration ke paise nahi maangti. Agar koi fees maange toh wo fake hai.";
+        }
+        appendChatMessage(reply, 'bot');
+      }, 500);
+    }
+
+    function appendChatMessage(msg, sender) {
+      const chat = document.getElementById('waChatWindow');
+      const div = document.createElement('div');
+      div.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+      if (sender === 'user') {
+        div.innerHTML = `<div class="bg-blue-700 text-white rounded-2xl rounded-tr-none p-3 max-w-[80%] shadow-xs leading-relaxed">${msg}</div>`;
+      } else {
+        div.innerHTML = `<div class="bg-white border border-slate-200 text-slate-800 rounded-2xl rounded-tl-none p-3 max-w-[80%] shadow-xs leading-relaxed">${msg}</div>`;
+      }
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function clearChat() {
+      document.getElementById('waChatWindow').innerHTML = `
+        <div class="flex justify-start">
+          <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200 max-w-[85%] text-slate-800">
+            <p class="font-bold text-blue-900">Chat reset kar di gayi hai. Aap sawaal pooch sakte hain.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- DOCUMENT AUDITOR ---
+    let currentAuditDoc = null;
+
+    function loadSampleDoc(type) {
+      if (type === 'valid_income') {
+        currentAuditDoc = { status: 'pass', name: 'Income_Cert_2026.pdf', text: 'Issued May 2026, Income ₹1,20,000' };
+      } else if (type === 'expired_income') {
+        currentAuditDoc = { status: 'expired', name: 'Income_Cert_Old_2023.pdf', text: 'Issued April 2023 (>12 months old)' };
+      } else if (type === 'name_mismatch') {
+        currentAuditDoc = { status: 'name_mismatch', name: 'Marksheet_Scan.pdf', text: 'Name spelling mismatch detected' };
+      } else if (type === 'over_income') {
+        currentAuditDoc = { status: 'over_income', name: 'Income_Cert_Affluent.pdf', text: 'Income ₹3,80,000 exceeds ₹2.5L limit' };
+      }
+      showToast('Document loaded: ' + currentAuditDoc.name);
+    }
+
+    function runAIAudit() {
+      if (!currentAuditDoc) {
+        showToast('Please select a sample document first');
+        return;
+      }
+      const btn = document.getElementById('runAuditBtn');
+      btn.innerText = 'Verifying Document...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        btn.innerText = 'Run Document Verification Check';
+        btn.disabled = false;
+        document.getElementById('auditEmptyState').classList.add('hidden');
+        document.getElementById('auditResultBox').classList.remove('hidden');
+
+        const header = document.getElementById('auditHeaderStatus');
+        const list = document.getElementById('auditChecklistList');
+        const advice = document.getElementById('auditActionAdvice');
+
+        if (currentAuditDoc.status === 'pass') {
+          header.className = 'p-3.5 rounded-xl border bg-emerald-50 border-emerald-200 text-emerald-900 flex items-center justify-between';
+          header.innerHTML = `<span>✅ Verification Cleared</span><span class="font-extrabold text-emerald-700">PASS</span>`;
+          list.innerHTML = `
+            <li>✓ Certificate date is within 12 months</li>
+            <li>✓ Income ₹1,20,000 is under the ₹2.5L ceiling</li>
+            <li>✓ Authority seal and name verified</li>
+          `;
+          advice.className = 'p-3 rounded-xl bg-emerald-50 text-emerald-800 text-[11px] font-semibold';
+          advice.innerText = 'Document is ready to submit. No disqualifying errors found.';
+        } else if (currentAuditDoc.status === 'expired') {
+          header.className = 'p-3.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-900 flex items-center justify-between';
+          header.innerHTML = `<span>❌ Document Expired</span><span class="font-extrabold text-rose-700">FAIL</span>`;
+          list.innerHTML = `
+            <li class="text-rose-700 font-bold">✗ Issued date is older than 1 year</li>
+            <li>✓ Authority recognized</li>
+          `;
+          advice.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 text-[11px] font-semibold';
+          advice.innerText = 'Please apply for an updated income certificate at your local RTPS/SDO office before applying.';
+        } else if (currentAuditDoc.status === 'name_mismatch') {
+          header.className = 'p-3.5 rounded-xl border bg-amber-50 border-amber-200 text-amber-900 flex items-center justify-between';
+          header.innerHTML = `<span>⚠️ Name Discrepancy Found</span><span class="font-extrabold text-amber-700">WARN</span>`;
+          list.innerHTML = `
+            <li class="text-amber-700 font-bold">⚠ Marksheet name differs from Aadhaar spelling</li>
+            <li>✓ Date and seal verified</li>
+          `;
+          advice.className = 'p-3 rounded-xl bg-amber-50 text-amber-800 text-[11px] font-semibold';
+          advice.innerText = 'Attach a standard affidavit or update Aadhaar spelling to avoid hold on scholarship disbursement.';
+        } else {
+          header.className = 'p-3.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-900 flex items-center justify-between';
+          header.innerHTML = `<span>❌ Ineligible Income</span><span class="font-extrabold text-rose-700">REJECT</span>`;
+          list.innerHTML = `
+            <li class="text-rose-700 font-bold">✗ Income exceeds ₹2.5L threshold</li>
+          `;
+          advice.className = 'p-3 rounded-xl bg-rose-50 text-rose-800 text-[11px] font-semibold';
+          advice.innerText = 'Redirecting to AICTE & general merit scholarships where income ceiling is higher.';
+        }
+      }, 500);
+    }
+
+    // --- SOP GENERATOR ---
+    function fillSampleStory() {
+      document.getElementById('sopBackground').value = 'Sitamarhi, Bihar. Small farming family. First in family to pursue engineering.';
+      document.getElementById('sopChallenges').value = 'Prepared via self-study with phone; scored 91.2% in 12th. College fee is ₹45,000.';
+      document.getElementById('sopGoals').value = 'B.Tech Computer Science to build agricultural software solutions for rural communities.';
+      showToast('Sample story filled');
+    }
+
+    function generateSOP() {
+      const bg = document.getElementById('sopBackground').value.trim();
+      const challenges = document.getElementById('sopChallenges').value.trim();
+      const goals = document.getElementById('sopGoals').value.trim();
+
+      if (!bg || !challenges) {
+        showToast('Please enter your background and challenges');
+        return;
+      }
+
+      document.getElementById('sopOutputBox').innerText = `To,
+The Scholarship Selection Committee,
+
+Subject: Statement of Purpose — Need-cum-Merit Scholarship Application
+
+Respected Committee Members,
+
+I am writing to formally present my candidature for this opportunity. Coming from ${bg}, I have pursued my education with determination and focus.
+
+During my schooling, ${challenges}. Despite these financial and resource constraints, I maintained my academic discipline and earned admission into my college program.
+
+This scholarship will significantly relieve the financial burden on my family and enable me to focus wholeheartedly on my academic coursework and technical development. My aspiration is clear: ${goals}.
+
+I sincerely request your favorable consideration of my application.
+
+Yours sincerely,
+Ramesh Kumar Choudhary
+Applicant`;
+      showToast('SOP drafted successfully');
+    }
+
+    function copySOP() {
+      const text = document.getElementById('sopOutputBox').innerText;
+      navigator.clipboard.writeText(text);
+      showToast('SOP copied to clipboard');
+    }
+
+    function downloadSOPTxt() {
+      const text = document.getElementById('sopOutputBox').innerText;
+      const blob = new Blob([text], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.download = 'PathBridge_SOP.txt';
+      a.href = window.URL.createObjectURL(blob);
+      a.click();
+    }
+
+    // --- VAULT AUTO FILL ---
+    function copyAutoFillString() {
+      const payload = `=== PATHBRIDGE VERIFIED VAULT ===
+Name: Ramesh Kumar Choudhary
+Father's Name: Suresh Choudhary
+12th Marks: 89.6%
+Annual Income: ₹1,20,000
+Income Cert: INC/2026/BR/78921
+Bank IFSC: SBIN0001234 (Aadhaar Seeded)`;
+      navigator.clipboard.writeText(payload);
+      showToast('Profile details copied for form filling');
+    }
+
+    // --- NGO HUB ---
+    const COHORT_DATA = [
+      { name: 'Ramesh Kumar Choudhary', district: 'Sitamarhi', scheme: 'Reliance Foundation UG', status: 'Submitted' },
+      { name: 'Pooja Kumari', district: 'Muzaffarpur', scheme: 'AICTE Pragati for Girls', status: 'Verified' },
+      { name: 'Amit Kumar Paswan', district: 'Darbhanga', scheme: 'ONGC SC/ST Merit', status: 'Pending Bank Seed' },
+      { name: 'Farhana Parveen', district: 'Gaya', scheme: 'Central Sector NSP', status: 'Renewal Required' }
+    ];
+
+    function renderCohortTable() {
+      const tbody = document.getElementById('cohortTableBody');
+      if (!tbody) return;
+      tbody.innerHTML = COHORT_DATA.map(s => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="p-3 font-semibold text-slate-800">${s.name}</td>
+          <td class="p-3 text-slate-600">${s.district}</td>
+          <td class="p-3 text-slate-700">${s.scheme}</td>
+          <td class="p-3">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${s.status}</span>
+          </td>
+          <td class="p-3 text-right">
+            <button onclick="showToast('Alert sent to student')" class="px-2.5 py-1 text-[11px] border border-slate-200 rounded-lg hover:bg-slate-50 font-semibold transition">
+              Notify
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function exportCohortCSV() {
+      const csv = 'Name,District,Scheme,Status\n' + COHORT_DATA.map(c => `"${c.name}","${c.district}","${c.scheme}","${c.status}"`).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.download = 'Cohort_Summary.csv';
+      a.href = window.URL.createObjectURL(blob);
+      a.click();
+    }
+  </script>
+</body>
+</html>

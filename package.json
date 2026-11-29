@@ -4,9 +4,9 @@
   "description": "PathBridge — Opportunity Access for Every Student across Bharat",
   "homepage": "https://pathbridge.vercel.app",
   "scripts": {
-    "start": "npx serve -l 3000 .",
     "dev": "python3 -m http.server 3001",
-    "build": "echo 'Vercel static build completed successfully'"
+    "start": "npx serve public",
+    "build": "mkdir -p public && cp -f index.html 404.html manifest.json robots.txt sitemap.xml public/"
   },
   "keywords": [
     "hackathon",
